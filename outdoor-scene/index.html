@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天空岛公园 · 蓝调时刻</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0a0e18;}
+  #app{position:fixed;inset:0;}
+  canvas{display:block;}
+  #hud{position:fixed;left:18px;bottom:16px;z-index:10;color:rgba(235,240,250,.85);
+    font:12px/1.8 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px;
+    text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none;}
+  #title{position:fixed;top:16px;left:20px;z-index:10;color:#eef3fa;pointer-events:none;
+    text-shadow:0 2px 12px rgba(0,0,0,.7);}
+  #title h1{margin:0;font:600 20px "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:6px;}
+  #title p{margin:4px 0 0;font:11px sans-serif;letter-spacing:3px;color:rgba(220,230,245,.55);}
+  #vig{position:fixed;inset:0;pointer-events:none;z-index:5;
+    background:radial-gradient(ellipse at center,transparent 58%,rgba(4,7,12,.5) 100%);}
+  #loader{position:fixed;inset:0;z-index:50;background:#0a0e18;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;transition:opacity .8s;}
+  #loader.off{opacity:0;pointer-events:none;}
+  #loader h2{color:#e8eef8;font:500 22px "PingFang SC",sans-serif;letter-spacing:10px;margin:0;}
+  #loader .bar{width:220px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;}
+  #loader .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#e8a45c,#5cc8e8);transition:width .2s;}
+  #loader p{color:rgba(210,222,240,.5);font:11px sans-serif;letter-spacing:3px;margin:0;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="vig"></div>
+<div id="title"><h1>天空岛公园</h1><p>SKY ISLE PARK · BLUE HOUR</p></div>
+<div id="hud">鼠标拖动 环视 · WASD 移动 · Shift 加速 · Space 上升 · C 下降 · 双击锁定鼠标</div>
+<div id="loader"><h2>天空岛公园</h2><div class="bar"><i id="lbar"></i></div><p id="lmsg">正在生成地形…</p></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
